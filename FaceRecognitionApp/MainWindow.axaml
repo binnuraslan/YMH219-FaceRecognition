@@ -1,0 +1,127 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:m="using:FaceRecognitionApp.Models"
+        x:Class="FaceRecognitionApp.MainWindow"
+        Title="Yüz Algılama ve Tanıma – YMH219"
+        Width="1180" Height="720"
+        MinWidth="960" MinHeight="600"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Styles>
+        <Style Selector="TextBlock.section">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,4,0,2" />
+        </Style>
+        <Style Selector="TextBlock.hint">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="#6C757D" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </Window.Styles>
+
+    <DockPanel>
+        <!-- Üst araç çubuğu -->
+        <Border DockPanel.Dock="Top" Background="#F8F9FA" BorderBrush="#DEE2E6" BorderThickness="0,0,0,1"
+                Padding="14,10">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button x:Name="CameraButton" Content="▶ Kamerayı Başlat" Classes="accent" MinWidth="170"
+                            HorizontalContentAlignment="Center" Click="OnCameraClick" />
+                    <Button x:Name="ChooseImageButton" Content="Görüntü Seç..." Click="OnChooseImageClick" />
+                    <Button x:Name="SaveFacesButton" Content="Algılanan Yüzleri Kaydet" Click="OnSaveFacesClick" />
+                </StackPanel>
+                <Border x:Name="ModeBadge" Grid.Column="1" CornerRadius="12" Padding="12,4"
+                        VerticalAlignment="Center" Background="#E9ECEF">
+                    <TextBlock x:Name="ModeText" Text="Hazır" FontWeight="SemiBold" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Durum çubuğu -->
+        <Border DockPanel.Dock="Bottom" Background="#F1F3F5" BorderBrush="#DEE2E6"
+                BorderThickness="0,1,0,0" Padding="14,7">
+            <TextBlock x:Name="MessageText" TextWrapping="Wrap" />
+        </Border>
+
+        <!-- Sağ panel: sonuçlar, model ve örnek ekleme -->
+        <Border DockPanel.Dock="Right" Width="330" Background="#F8F9FA" BorderBrush="#DEE2E6"
+                BorderThickness="1,0,0,0">
+            <ScrollViewer>
+                <StackPanel Margin="16,12" Spacing="8">
+                    <TextBlock Classes="section" Text="Algılanan yüzler" />
+                    <TextBlock x:Name="NoFaceText" Classes="hint" Text="Görüntü yok." />
+                    <ItemsControl x:Name="FaceList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="m:FaceResult">
+                                <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Margin="0,2" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Separator Margin="0,8" />
+
+                    <TextBlock Classes="section" Text="Tanıma modeli (LBPH)" />
+                    <TextBlock x:Name="ModelStatusText" TextWrapping="Wrap" FontSize="13" />
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="Tanıma eşiği (uzaklık)" FontSize="13" VerticalAlignment="Center" />
+                        <TextBlock x:Name="ThresholdText" Grid.Column="1" FontSize="13" FontWeight="SemiBold" />
+                    </Grid>
+                    <Slider x:Name="ThresholdSlider" Minimum="30" Maximum="120" Value="70"
+                            TickFrequency="5" IsSnapToTickEnabled="True"
+                            ValueChanged="OnThresholdChanged" />
+                    <TextBlock Classes="hint"
+                               Text="Uzaklık bu değerin üstündeyse yüz &quot;Bilinmiyor&quot; olarak gösterilir. Düşük eşik daha seçicidir." />
+                    <Button x:Name="TrainButton" Content="Modeli Eğit" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center" Click="OnTrainClick" />
+
+                    <Separator Margin="0,8" />
+
+                    <TextBlock Classes="section" Text="Örnek ekle (eğitim verisi)" />
+                    <TextBox x:Name="NameBox" PlaceholderText="Kişi adı (ör. Binnur)" MaxLength="30" />
+                    <Grid ColumnDefinitions="*,8,*">
+                        <Button x:Name="AddSampleButton" Content="Örnek Ekle" HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center" Click="OnAddSampleClick" />
+                        <Button x:Name="AutoSampleButton" Grid.Column="2" Content="10 Örnek Ekle"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                Click="OnAutoSampleClick" />
+                    </Grid>
+                    <TextBlock Classes="hint"
+                               Text="Karede tek yüz olmalı. &quot;10 Örnek Ekle&quot; kamerada 10 örneği arka arkaya alır; bu sırada başınızı hafifçe çevirin." />
+                    <ListBox x:Name="PeopleList" MaxHeight="160" SelectionChanged="OnPeopleSelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="m:PersonInfo">
+                                <TextBlock Text="{Binding Display}" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock x:Name="NoPeopleText" Classes="hint" Text="Henüz örnek eklenmedi." />
+                    <Grid ColumnDefinitions="*,8,*">
+                        <Button x:Name="DeletePersonButton" Content="Kişiyi Sil" HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center" Click="OnDeletePersonClick" />
+                        <Button x:Name="OpenFolderButton" Grid.Column="2" Content="Veri Klasörünü Aç"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                Click="OnOpenFolderClick" />
+                    </Grid>
+                    <TextBlock Classes="hint"
+                               Text="Örnekler yalnızca bu bilgisayarda saklanır. Yalnızca izin veren kişilerin yüzlerini ekleyin." />
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Görüntü alanı: kare ve üzerine çizilen yüz kutuları birlikte ölçeklenir -->
+        <Border Background="#212529">
+            <Panel>
+                <Viewbox Stretch="Uniform" Margin="12">
+                    <Grid x:Name="ImageHost">
+                        <Image x:Name="FrameImage" Stretch="Fill" />
+                        <Canvas x:Name="OverlayCanvas" />
+                    </Grid>
+                </Viewbox>
+                <TextBlock x:Name="PlaceholderText" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           TextAlignment="Center" Foreground="#ADB5BD" FontSize="16"
+                           Text="Kamerayı başlatın veya bir görüntü seçin." />
+            </Panel>
+        </Border>
+    </DockPanel>
+</Window>
