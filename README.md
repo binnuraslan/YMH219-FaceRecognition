@@ -103,7 +103,7 @@ Kamera kareleri arka plan iş parçacığında analiz edilir. Sonuç `Dispatcher
 
 ## Kapsam, gizlilik ve güvenlik
 
-- Bu uygulama yalnızca ders kapsamında, izin veren kişilerin yüzleriyle denenmiştir.
+- Bu uygulama yalnızca ders kapsamında, izin veren kişilerin yüzleriyle denenmiştir (öğrencinin kendisi ve bir gönüllü).
 - Yüz örnekleri, eğitilen model ve kaydedilen yüzler proje klasöründe değil, yalnızca kullanıcının bilgisayarındaki uygulama verisi klasöründe tutulur. Bu klasör depoya eklenmez ve ağ üzerinden gönderilmez.
   - Windows: `%APPDATA%\YMH219-FaceRecognition`
   - macOS: `~/Library/Application Support/YMH219-FaceRecognition`
@@ -111,7 +111,15 @@ Kamera kareleri arka plan iş parçacığında analiz edilir. Sonuç `Dispatcher
 
 ## Ekran görüntüleri
 
-_Eklenecek._
+Ekran görüntülerindeki kişi gönüllüdür. Gizlilik için yüzü bulanıklaştırılmıştır; kutu, tahmin edilen ad ve güven skoru uygulamanın gösterdiği gibidir.
+
+Kameradan canlı tanıma: model iki kişiyle (Binnur, Lorin) eğitildi. Yüz yeşil kutuyla işaretlenmiş; tahmin edilen ad ve güven skoru görüntüde ve sağdaki listede görünüyor:
+
+![Kameradan tanıma](docs/tanima.png)
+
+"Algılanan Yüzleri Kaydet" ile karedeki yüzün ayrı klasöre kaydedilmesi:
+
+![Yüz kaydetme](docs/yuz-kaydetme.png)
 
 ## Bilinen sınırlamalar
 
